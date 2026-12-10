@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#0147C3;--bg-dark:#0139a0;--bg-used:#013ca8;--on-bg:#ffffff;--on-bg-soft:rgba(255,255,255,.5);}
 *{box-sizing:border-box;}
-html,body{margin:0;background:#0147C3;color:#1f2328;font-family:'Manrope',system-ui,sans-serif;}
+html,body{margin:0;background:var(--bg);color:#1f2328;font-family:'Manrope',system-ui,sans-serif;}
 button{font-family:'Manrope',system-ui,sans-serif;}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #FF6833;outline-offset:2px;}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
@@ -27,16 +28,16 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* ---------- game ---------- */
-.app{min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:22px 28px;background:#0147C3;}
+.app{min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:22px 28px;background:var(--bg);}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
 .brand{display:flex;align-items:center;gap:16px;min-width:0;}
 .brand img{height:52px;width:auto;max-width:220px;object-fit:contain;display:block;}
-.brand .word{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;letter-spacing:4px;color:#fff;text-transform:uppercase;}
-.tabs{display:flex;gap:6px;background:#0139a0;padding:5px;border-radius:999px;}
-.tabs button{border:0;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;background:transparent;color:#fff;}
-.tabs button.on{background:#FF6833;}
-.ghost{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap;}
-.ghost:hover{border-color:#FF6833;background:#FF6833;}
+.brand .word{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;letter-spacing:4px;color:var(--on-bg);text-transform:uppercase;}
+.tabs{display:flex;gap:6px;background:var(--bg-dark);padding:5px;border-radius:999px;}
+.tabs button{border:0;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;background:transparent;color:var(--on-bg);}
+.tabs button.on{background:#FF6833;color:#fff;}
+.ghost{border:1px solid var(--on-bg-soft);background:transparent;color:var(--on-bg);cursor:pointer;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap;}
+.ghost:hover{border-color:#FF6833;background:#FF6833;color:#fff;}
 .topbtns{display:flex;gap:8px;flex-wrap:wrap;}
 .edit-btn{background:#fff;color:#0147C3;border:0;}
 .edit-btn:hover{background:#FF6833;color:#fff;}
@@ -47,7 +48,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .cell{flex:1;display:flex;min-height:64px;}
 .tile{flex:1;border:0;cursor:pointer;border-radius:10px;background:#fff;color:#0147C3;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,44px);transition:background .15s,transform .15s;}
 .tile:hover{background:#FF6833;color:#fff;transform:translateY(-2px);}
-.used{flex:1;border-radius:10px;background:#013ca8;border:1px dashed rgba(255,255,255,.25);}
+.used{flex:1;border-radius:10px;background:var(--bg-used);border:1px dashed var(--on-bg-soft);opacity:.7;}
 
 .teams{display:flex;gap:10px;flex-wrap:wrap;}
 .team{flex:1;min-width:180px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;border-top:4px solid #fff;}
@@ -118,21 +119,21 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .btn.small{padding:8px 16px;font-size:14px;}
 
 /* ---------- intro ---------- */
-.intro{position:fixed;inset:0;z-index:50;background:#0147C3;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.intro{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center;}
 .intro .spot{position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 50% 48%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);}
 .intro .inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:20px;}
 .intro .ilogo{height:clamp(56px,8vw,110px);width:auto;max-width:60vw;object-fit:contain;}
-.intro .sub{font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,42px);color:#fff;}
+.intro .sub{font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,42px);color:var(--on-bg);}
 .intro .jw{position:relative;}
 .intro .ringc{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;border-radius:50%;border:6px solid #FF6833;pointer-events:none;}
 .intro .part{position:absolute;left:50%;top:50%;}
-.intro .big{position:relative;font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(72px,13vw,230px);line-height:1;letter-spacing:.02em;color:#fff;text-shadow:0 .06em 0 #FF6833;}
+.intro .big{position:relative;font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(72px,13vw,230px);line-height:1;letter-spacing:.02em;color:var(--on-bg);text-shadow:0 .06em 0 #FF6833;}
 .intro .curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;background:repeating-linear-gradient(90deg,#6e0a0f 0px,#b3141b 30px,#d32129 46px,#b3141b 62px,#6e0a0f 92px);}
 .intro .curtain.l{left:0;box-shadow:inset -40px 0 70px rgba(0,0,0,.5);}
 .intro .curtain.r{right:0;box-shadow:inset 40px 0 70px rgba(0,0,0,.5);}
 .intro .startwrap{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;}
 .intro .startbtn{border:0;cursor:pointer;background:#FF6833;color:#fff;padding:20px 48px;border-radius:999px;font-weight:800;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulse 1.6s ease-in-out infinite;}
-.intro .editlink{border:1px solid rgba(255,255,255,.7);background:rgba(1,20,60,.35);color:#fff;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;}
+.intro .editlink{border:1px solid var(--on-bg-soft);background:transparent;color:var(--on-bg);cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;}
 .intro .editlink:hover{background:#fff;color:#0147C3;}
 .intro .gobtn{margin-top:18px;border:0;cursor:pointer;background:#FF6833;color:#fff;padding:18px 40px;border-radius:999px;font-weight:800;font-size:20px;}
 .intro.playing{animation:shake .55s 2.45s both;}
@@ -178,8 +179,12 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .imgbtn:hover{border-color:#0147C3;color:#0147C3;}
 .thumb{display:flex;align-items:center;gap:8px;}
 .thumb img{height:48px;max-width:120px;object-fit:contain;background:#f6f7f5;border-radius:6px;border:1px solid #e6e9ee;}
-.thumb button{border:0;background:#fde8e5;color:#b3261e;cursor:pointer;border-radius:6px;padding:5px 9px;font-weight:800;font-size:12px;}
-.logoprev{height:56px;max-width:240px;object-fit:contain;background:#0147C3;border-radius:8px;padding:8px;}
+.thumb button:not(.imgbtn){border:0;background:#fde8e5;color:#b3261e;cursor:pointer;border-radius:6px;padding:5px 9px;font-weight:800;font-size:12px;}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9ced3;cursor:pointer;padding:0;}
+.sw.on{box-shadow:0 0 0 3px #FF6833;}
+.ed input[type=color]{width:52px;height:38px;padding:2px;border:1px solid #c9ced3;border-radius:8px;background:#fff;cursor:pointer;}
+.logoprev{height:56px;max-width:240px;object-fit:contain;background:var(--bg);border-radius:8px;padding:8px;}
 .fin-q{display:flex;flex-direction:column;gap:8px;border:1px solid #e6e9ee;border-radius:10px;padding:12px;}
 .paste{min-height:220px!important;font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:13px!important;white-space:pre;}
 table.ex{border-collapse:collapse;font-size:13px;}
@@ -205,7 +210,8 @@ table.ex th{background:#f6f7f5;}
 (function(){
 'use strict';
 var CFG_KEY='jeopardy-template-config-v1', GAME_KEY='jeopardy-template-game-v1';
-var DEFAULT_LOGO='/uploads/skytel-colored.png';
+var DEFAULT_LOGO='/uploads/skytel-colored.png', DEFAULT_BG='#0147C3';
+var SWATCHES=[['#0147C3','Цэнхэр'],['#0b1f4b','Хар хөх'],['#0f7b4f','Ногоон'],['#5b2a86','Ягаан'],['#b3141b','Улаан'],['#1f2328','Хар'],['#f4f1ea','Цайвар']];
 
 function sampleRound(label, values, offset){
   var cats=[];
@@ -224,6 +230,7 @@ function defaultConfig(){
     teamCount:4,
     timer:90,
     intro:true,
+    bg:DEFAULT_BG,
     penalty:true,
     rounds:[sampleRound('1-р үе',[200,400,600,800,1000],0), sampleRound('2-р үе',[400,800,1200,1600,2000],5)],
     final:{category:'Финалын ангилал', questions:[{q:'Финалын асуулт энд бичигдэнэ.',a:'Хариулт'},{q:'Оноо тэнцвэл тоглох нэмэлт асуулт.',a:'Хариулт'}]}
@@ -243,6 +250,7 @@ function normalizeConfig(c){
     teamCount:Math.min(5,Math.max(2,parseInt(c.teamCount,10)||4)),
     timer:Math.max(0,parseInt(c.timer,10)||0),
     intro:c.intro!==false,
+    bg:/^#[0-9a-f]{6}$/i.test(c.bg||'')?c.bg:d.bg,
     penalty:c.penalty!==false,
     rounds:[],
     final:d.final
@@ -288,21 +296,6 @@ function toast(msg){
 }
 var root=document.getElementById('root');
 
-/* ---------- sounds (intro) ---------- */
-var ac=null;
-function applause(){
-  var sr=ac.sampleRate,dur=5.5,buf=ac.createBuffer(2,Math.floor(sr*dur),sr);
-  for(var ch=0;ch<2;ch++){var data=buf.getChannelData(ch);
-    for(var k=0;k<900;k++){var t=Math.random()*dur;var env=t<.5?t/.5:t>3.4?Math.max(0,1-(t-3.4)/2.1):1;
-      var start=Math.floor(t*sr),len=Math.floor(sr*(.006+Math.random()*.014)),amp=(.25+Math.random()*.75)*env*.5;
-      for(var i=0;i<len&&start+i<data.length;i++)data[start+i]+=(Math.random()*2-1)*amp*Math.exp(-i/(len/4));}}
-  var src=ac.createBufferSource();src.buffer=buf;var bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1700;bp.Q.value=.5;var g=ac.createGain();g.gain.value=.9;src.connect(bp).connect(g).connect(ac.destination);src.start();
-}
-function boom(){
-  var t=ac.currentTime,o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(32,t+1.2);og.gain.setValueAtTime(1,t);og.gain.exponentialRampToValueAtTime(.001,t+1.5);o.connect(og).connect(ac.destination);o.start(t);o.stop(t+1.6);
-  var sr=ac.sampleRate,buf=ac.createBuffer(1,Math.floor(sr*.8),sr),d=buf.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(sr*.12));
-  var n=ac.createBufferSource();n.buffer=buf;var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;var ng=ac.createGain();ng.gain.value=.8;n.connect(lp).connect(ng).connect(ac.destination);n.start(t);
-}
 var parts=Array.from({length:160},function(_,k){var a=Math.random()*Math.PI*2,d=180+Math.random()*900,strip=k%3===1;
   return {x:Math.cos(a)*d,y:Math.sin(a)*d*.75,r:Math.random()*1080-540,w:strip?5+Math.random()*4:7+Math.random()*10,h:strip?16+Math.random()*12:0,c:['#FF6833','#ffffff','#FF6833','#ffd2bf'][k%4],round:k%3===0,dl:(2.45+Math.random()*.25).toFixed(2),du:(1.2+Math.random()*.9).toFixed(2)};});
 
@@ -439,7 +432,8 @@ function edStart(){
       '<div class="f"><label for="cTimer">Асуулт бүрийн хугацаа</label><select id="cTimer" data-k="timer" data-num="1">'+[[0,'Хугацаагүй'],[15,'15 секунд'],[30,'30 секунд'],[60,'1 минут'],[90,'90 секунд'],[120,'2 минут']].map(function(o){return '<option value="'+o[0]+'"'+(cfg.timer===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div>'+
       '<div class="f"><label for="cPen">Буруу хариултад</label><select id="cPen" data-k="penalty" data-bool="1"><option value="1"'+(cfg.penalty?' selected':'')+'>Онооны талыг хасна</option><option value="0"'+(!cfg.penalty?' selected':'')+'>Оноо хасахгүй</option></select></div>'+
       '<div class="f"><label for="cIntro">Эхлэлийн хөшигтэй дэлгэц</label><select id="cIntro" data-k="intro" data-bool="1"><option value="1"'+(cfg.intro?' selected':'')+'>Харуулна</option><option value="0"'+(!cfg.intro?' selected':'')+'>Харуулахгүй</option></select></div>'+
-    '</div><div class="f"><span class="flabel">Лого</span><div class="thumb">'+(cfg.logo?'<img class="logoprev" src="'+esc(cfg.logo)+'" alt="Лого">':'<span class="hint">Логогүй</span>')+
+    '</div><div class="f"><span class="flabel">Арын өнгө</span><div class="swatches">'+SWATCHES.map(function(w){return '<button class="sw'+(cfg.bg.toLowerCase()===w[0].toLowerCase()?' on':'')+'" style="background:'+w[0]+'" data-a="setBg" data-c="'+w[0]+'" title="'+w[1]+'" aria-label="'+w[1]+'"></button>';}).join('')+'<input type="color" aria-label="Өөр өнгө сонгох" title="Өөр өнгө сонгох" data-k="bg" value="'+esc(cfg.bg)+'"></div></div>'+
+    '<div class="f"><span class="flabel">Лого</span><div class="thumb">'+(cfg.logo?'<img class="logoprev" src="'+esc(cfg.logo)+'" alt="Лого">':'<span class="hint">Логогүй</span>')+
       '<button class="imgbtn" data-a="pickLogo">Лого солих</button>'+(cfg.logo!==DEFAULT_LOGO?'<button class="imgbtn" data-a="defLogo">Анхны лого</button>':'')+(cfg.logo?'<button class="imgbtn" data-a="noLogo">Логогүй болгох</button>':'')+'</div></div></div>';
 }
 function edRound(r){
@@ -481,7 +475,17 @@ function edBackup(){
 }
 
 /* ---------- main render ---------- */
+function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
+  r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return 'rgb('+r+','+g+','+b+')';}
+function applyTheme(){
+  var bg=cfg.bg||DEFAULT_BG, n=parseInt(bg.slice(1),16);
+  var lum=(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255, light=lum>0.62;
+  var st=document.documentElement.style;
+  st.setProperty('--bg',bg);st.setProperty('--bg-dark',shade(bg,light?.88:.8));st.setProperty('--bg-used',shade(bg,light?.92:.86));
+  st.setProperty('--on-bg',light?'#1f2328':'#ffffff');st.setProperty('--on-bg-soft',light?'rgba(31,35,40,.45)':'rgba(255,255,255,.5)');
+}
 function render(){
+  applyTheme();
   var keepScroll=window.scrollY;
   if(ui.screen==='edit'){root.innerHTML=editorHTML();window.scrollTo(0,keepScroll);return;}
   root.innerHTML=gameHTML()+(ui.screen==='intro'&&cfg.intro?introHTML():'');
@@ -542,7 +546,7 @@ function doPaste(text){
 function act(a,el){
   var i=el.dataset.i!=null?+el.dataset.i:null;
   switch(a){
-    case 'introStart': try{var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();applause();setTimeout(boom,2450);}catch(e){} ui.intro='playing';render();break;
+    case 'introStart': ui.intro='playing';render();break;
     case 'introEnd': ui.intro='leaving';render();setTimeout(function(){ui.screen='play';ui.intro='idle';render();},500);break;
     case 'edit': stopTimer();ui.open=null;ui.screen='edit';ui.modal=null;window.scrollTo(0,0);render();break;
     case 'play': saveCfg();ui.screen=cfg.intro?'intro':'play';ui.intro='idle';window.scrollTo(0,0);render();break;
@@ -567,6 +571,7 @@ function act(a,el){
     case 'delImg': setPath(el.dataset.p+'.img','');saveCfg();render();break;
     case 'pickLogo': pickImage(function(url){var old=cfg.logo;cfg.logo=url;if(saveCfg())render();else cfg.logo=old;});break;
     case 'defLogo': cfg.logo=DEFAULT_LOGO;saveCfg();render();break;
+    case 'setBg': cfg.bg=el.dataset.c;saveCfg();render();break;
     case 'noLogo': cfg.logo='';saveCfg();render();break;
     case 'doPaste':{var txt=(document.getElementById('pasteBox')||{}).value||'';ui.pasteText=txt;var res2=doPaste(txt);
       if(!res2.ok){toast('Асуулт олдсонгүй. Баганын дараалал зөв эсэхийг шалгана уу.');break;}
