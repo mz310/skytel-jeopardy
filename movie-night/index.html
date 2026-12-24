@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Movie night quiz — Jeopardy</title>
+<title>Movie night quiz — Skytel all staff</title>
 <link rel="icon" href="/uploads/skytel-colored.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -165,8 +165,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 var GAME_KEY='jeopardy-movie-night-game-v1';
 var DEFAULT_BG='#0147C3', DEFAULT_ACCENT='#FF6833';
 var CONFIG={
- "title": "Jeopardy",
- "subtitle": "Movie night quiz",
+ "title": "Movie night quiz",
+ "subtitle": "Skytel all staff",
  "logo": "/uploads/skytel-colored.png",
  "teamCount": 4,
  "timer": 90,
@@ -545,7 +545,7 @@ function introHTML(){
     '<div class="inner">'+
       (cfg.logo?'<img class="ilogo" src="'+esc(cfg.logo)+'" alt="">':'')+
       (cfg.subtitle?'<div class="sub">'+esc(cfg.subtitle)+'</div>':'')+
-      '<div class="jw"><div class="ringc"></div>'+ps+'<div class="big">'+esc(cfg.title||'JEOPARDY').toUpperCase()+'</div></div>'+
+      '<div class="jw"><div class="ringc"></div>'+ps+'<div class="big"'+((cfg.title||'').length>9?' style="font-size:clamp(44px,8.5vw,150px);text-align:center"':'')+'>'+esc(cfg.title||'JEOPARDY').toUpperCase()+'</div></div>'+
       (play?'<button class="gobtn" data-a="introEnd">Тоглоомыг эхлүүлэх</button>':'')+
     '</div>'+
     '<div class="curtain l"></div><div class="curtain r"></div>'+
