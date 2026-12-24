@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Movie night quiz — Jeopardy</title>
+<link rel="icon" href="/uploads/skytel-colored.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#FF6833;--on-accent:#ffffff;--bg:#0147C3;--bg-dark:#0139a0;--bg-used:#013ca8;--on-bg:#ffffff;--on-bg-soft:rgba(255,255,255,.5);}
+*{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);color:#1f2328;font-family:'Manrope',system-ui,sans-serif;}
+button{font-family:'Manrope',system-ui,sans-serif;}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+[hidden]{display:none!important;}
+@keyframes curtainL{to{transform:translateX(-102%)}}
+@keyframes curtainR{to{transform:translateX(102%)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes slam{0%{opacity:0;transform:scale(3.2)}60%{opacity:1;transform:scale(.94)}80%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}2%{opacity:.9;transform:translate(-50%,-50%) scale(.22)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.8)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-12px,7px)}40%{transform:translate(10px,-8px)}60%{transform:translate(-7px,5px)}80%{transform:translate(4px,-3px)}}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%)}2%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes introOut{to{opacity:0;transform:scale(1.05)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- game ---------- */
+.app{min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:22px 28px;background:var(--bg);}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:16px;min-width:0;}
+.brand img{height:52px;width:auto;max-width:220px;object-fit:contain;display:block;}
+.brand .word{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;letter-spacing:4px;color:var(--on-bg);text-transform:uppercase;}
+.tabs{display:flex;gap:6px;background:var(--bg-dark);padding:5px;border-radius:999px;}
+.tabs button{border:0;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;background:transparent;color:var(--on-bg);}
+.tabs button.on{background:var(--accent);color:var(--on-accent);}
+.ghost{border:1px solid var(--on-bg-soft);background:transparent;color:var(--on-bg);cursor:pointer;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap;}
+.ghost:hover{border-color:var(--accent);background:var(--accent);color:var(--on-accent);}
+.topbtns{display:flex;gap:8px;flex-wrap:wrap;}
+.edit-btn{background:#fff;color:#0147C3;border:0;}
+.edit-btn:hover{background:var(--accent);color:var(--on-accent);}
+
+.board{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;min-height:440px;}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0;}
+.cat{background:var(--accent);color:var(--on-accent);border-radius:10px;padding:14px 10px;min-height:78px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(12px,1.2vw,19px);text-transform:uppercase;line-height:1.15;text-wrap:balance;overflow-wrap:anywhere;}
+.cell{flex:1;display:flex;min-height:64px;}
+.tile{flex:1;border:0;cursor:pointer;border-radius:10px;background:#fff;color:#0147C3;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(20px,2.6vw,44px);transition:background .15s,transform .15s;}
+.tile:hover{background:var(--accent);color:var(--on-accent);transform:translateY(-2px);}
+.used{flex:1;border-radius:10px;background:var(--bg-used);border:1px dashed var(--on-bg-soft);opacity:.7;}
+
+.teams{display:flex;gap:10px;flex-wrap:wrap;}
+.team{flex:1;min-width:180px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;border-top:4px solid #fff;}
+.team.lead{border-top-color:var(--accent);}
+.team input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#1f2328;font-weight:700;font-size:16px;font-family:'Manrope',sans-serif;}
+.team .score{font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;}
+.team .score.neg{color:#d9381e;}
+.pm{display:flex;flex-direction:column;gap:4px;}
+.pm button{width:26px;height:22px;border:0;border-radius:5px;background:#eef1f8;color:#1f2328;cursor:pointer;font-weight:800;}
+.pm button:hover{background:#0147C3;color:#fff;}
+.pm button+button:hover{background:var(--accent);}
+
+.clue{position:fixed;inset:0;z-index:20;background:var(--accent);color:var(--on-accent);display:flex;flex-direction:column;padding:28px 40px;gap:20px;overflow-y:auto;}
+.clue-head{display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.clue-head .lbl{display:flex;align-items:center;gap:14px;font-weight:800;font-size:15px;letter-spacing:3px;text-transform:uppercase;}
+.pill{background:var(--bg);color:var(--on-bg);border-radius:8px;padding:4px 12px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:20px;letter-spacing:0;}
+.timer{font-family:'Montserrat',sans-serif;font-weight:800;font-size:36px;}
+.timer.low{color:#1f2328;}
+.clue-body{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;}
+.q{font-family:'Montserrat',sans-serif;font-weight:700;line-height:1.25;max-width:1300px;text-wrap:balance;white-space:pre-wrap;}
+.qimg{background:#fff;border-radius:16px;padding:16px;max-width:min(560px,84vw);}
+.qimg img{display:block;max-width:100%;max-height:34vh;object-fit:contain;border-radius:10px;margin:auto;}
+.ans{background:#fff;color:#1f2328;border-radius:14px;padding:14px 30px;line-height:1.2;max-width:90%;text-wrap:balance;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(22px,2.8vw,46px);white-space:pre-wrap;}
+.clue-foot{display:flex;flex-direction:column;align-items:center;gap:18px;}
+.white-btn{border:0;cursor:pointer;background:#fff;color:#1f2328;padding:16px 36px;border-radius:999px;font-weight:800;font-size:17px;white-space:nowrap;}
+.white-btn:hover{background:#0147C3;color:#fff;}
+.awards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.award{display:flex;align-items:center;gap:8px;background:#fff;color:#1f2328;padding:8px 8px 8px 14px;border-radius:12px;}
+.award span{font-weight:700;font-size:14px;min-width:60px;}
+.rw{cursor:pointer;border-radius:8px;padding:8px 12px;font-weight:800;font-size:14px;background:transparent;}
+.rw.r{border:1px solid #0147C3;color:#0147C3;}
+.rw.r.on{background:#0147C3;color:#fff;}
+.rw.w{border:1px solid #1f2328;color:#1f2328;}
+.rw.w.on{background:#1f2328;color:#fff;}
+.outline-btn{border:1px solid var(--on-accent);background:transparent;color:var(--on-accent);cursor:pointer;padding:12px 26px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;}
+.outline-btn:hover{background:var(--on-accent);color:var(--accent);}
+
+.final{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;padding:30px 20px;background:var(--accent);color:var(--on-accent);border-radius:16px;min-height:440px;}
+.final .kicker{font-weight:800;font-size:14px;letter-spacing:4px;text-transform:uppercase;}
+.final .fcat{font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(36px,5vw,80px);line-height:1.05;text-wrap:balance;}
+.final .note{font-size:18px;font-weight:700;max-width:680px;text-wrap:pretty;background:#fff;color:#1f2328;border-radius:12px;padding:12px 20px;}
+.wagers,.fcards,.fres{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%;}
+.wager{display:flex;flex-direction:column;gap:8px;background:#fff;color:#1f2328;padding:14px 18px;border-radius:12px;width:200px;}
+.wager span{font-weight:700;font-size:14px;color:#5b6168;}
+.wager input{background:#f6f7f5;border:1px solid #dfe2de;border-radius:8px;color:#1f2328;font-family:'Montserrat',sans-serif;font-weight:700;font-size:26px;padding:8px 10px;width:100%;text-align:center;}
+.fcard{width:260px;min-height:130px;display:flex;}
+.fcard button{flex:1;border:0;cursor:pointer;border-radius:14px;background:#fff;color:#0147C3;font-family:'Montserrat',sans-serif;font-weight:800;font-size:clamp(22px,2.4vw,36px);}
+.fcard button:hover{background:#0147C3;color:#fff;}
+.fcard .off{flex:1;border-radius:14px;background:rgba(255,255,255,.6);color:#1f2328;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;}
+.fcard .off b{font-family:'Montserrat',sans-serif;font-size:clamp(20px,2vw,30px);}
+.fq{font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,56px);line-height:1.2;text-wrap:balance;max-width:1100px;white-space:pre-wrap;}
+.fteam{display:flex;flex-direction:column;gap:10px;background:#fff;color:#1f2328;padding:14px 18px;border-radius:12px;width:220px;}
+.fteam span{font-weight:700;font-size:15px;}
+.fteam div{display:flex;gap:8px;}
+.fteam .rw{flex:1;padding:10px;}
+
+.modal-bg{position:fixed;inset:0;z-index:40;background:rgba(1,20,60,.62);display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal{background:#fff;color:#1f2328;border-radius:16px;padding:28px 30px;max-width:480px;width:100%;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+.modal h2{margin:0;font-family:'Montserrat',sans-serif;font-weight:800;font-size:24px;line-height:1.2;}
+.modal p{margin:0;font-size:16px;font-weight:600;color:#5b6168;}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;}
+.btn{border:1px solid #0147C3;background:#0147C3;color:#fff;cursor:pointer;padding:12px 24px;border-radius:999px;font-weight:800;font-size:15px;white-space:nowrap;}
+.btn:hover{background:#013ca8;}
+.btn.sec{border-color:#1f2328;background:transparent;color:#1f2328;}
+.btn.sec:hover{background:#1f2328;color:#fff;}
+.btn.orange{border-color:var(--accent);background:var(--accent);color:var(--on-accent);}
+.btn.orange:hover{filter:brightness(.92);}
+.btn.small{padding:8px 16px;font-size:14px;}
+
+/* ---------- intro ---------- */
+.intro{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.intro .spot{position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 50% 48%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);}
+.intro .inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;padding:20px;}
+.intro .ilogo{height:clamp(56px,8vw,110px);width:auto;max-width:60vw;object-fit:contain;}
+.intro .sub{font-family:'Montserrat',sans-serif;font-weight:700;font-size:clamp(20px,2.6vw,42px);color:var(--on-bg);}
+.intro .jw{position:relative;}
+.intro .ringc{position:absolute;left:50%;top:50%;width:70vmin;height:70vmin;border-radius:50%;border:6px solid var(--accent);pointer-events:none;}
+.intro .part{position:absolute;left:50%;top:50%;}
+.intro .big{position:relative;font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(72px,13vw,230px);line-height:1;letter-spacing:.02em;color:var(--on-bg);text-shadow:0 .06em 0 var(--accent);}
+.intro .curtain{position:absolute;top:0;bottom:0;width:51%;z-index:3;background:repeating-linear-gradient(90deg,#6e0a0f 0px,#b3141b 30px,#d32129 46px,#b3141b 62px,#6e0a0f 92px);}
+.intro .curtain.l{left:0;box-shadow:inset -40px 0 70px rgba(0,0,0,.5);}
+.intro .curtain.r{right:0;box-shadow:inset 40px 0 70px rgba(0,0,0,.5);}
+.intro .startwrap{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;}
+.intro .startbtn{border:0;cursor:pointer;background:var(--accent);color:var(--on-accent);padding:20px 48px;border-radius:999px;font-weight:800;font-size:22px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:pulse 1.6s ease-in-out infinite;}
+.intro .editlink{border:1px solid var(--on-bg-soft);background:transparent;color:var(--on-bg);cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;}
+.intro .editlink:hover{background:#fff;color:#0147C3;}
+.intro .gobtn{margin-top:18px;border:0;cursor:pointer;background:var(--accent);color:var(--on-accent);padding:18px 40px;border-radius:999px;font-weight:800;font-size:20px;}
+.intro.playing{animation:shake .55s 2.45s both;}
+.intro.leaving{animation:introOut .5s ease forwards;}
+.intro.playing .curtain.l{animation:curtainL 2s .2s cubic-bezier(.7,0,.3,1) forwards;}
+.intro.playing .curtain.r{animation:curtainR 2s .2s cubic-bezier(.7,0,.3,1) forwards;}
+.intro .hid{opacity:0;}
+.intro.playing .ilogo{animation:fadeUp .8s 1.1s both;}
+.intro.playing .sub{animation:fadeUp .7s 1.6s both;}
+.intro.playing .ringc{animation:ring 1s 2.45s ease-out both;}
+.intro.playing .big{animation:slam .6s 2.4s cubic-bezier(.2,.8,.3,1.2) both;}
+.intro.playing .gobtn{animation:fadeUp .5s 3.6s both;}
+.intro:not(.playing):not(.leaving) .ilogo,.intro:not(.playing):not(.leaving) .sub,.intro:not(.playing):not(.leaving) .ringc,.intro:not(.playing):not(.leaving) .big,.intro:not(.playing):not(.leaving) .part{opacity:0;}
+
+@media (max-width:760px){
+  .app{padding:14px;}
+  .board{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;}
+  .cat{font-size:10px;padding:6px 3px;min-height:54px;}
+  .tile{font-size:16px;}
+  .clue{padding:18px;}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+'use strict';
+var GAME_KEY='jeopardy-movie-night-game-v1';
+var DEFAULT_BG='#0147C3', DEFAULT_ACCENT='#FF6833';
+var CONFIG={
+ "title": "Jeopardy",
+ "subtitle": "Movie night quiz",
+ "logo": "/uploads/skytel-colored.png",
+ "teamCount": 4,
+ "timer": 90,
+ "intro": true,
+ "bg": "#0147C3",
+ "accent": "#FF6833",
+ "penalty": true,
+ "rounds": [
+  {
+   "label": "1-р үе",
+   "values": [
+    200,
+    400,
+    600,
+    800,
+    1000
+   ],
+   "cats": [
+    {
+     "name": "The Boys",
+     "clues": [
+      {
+       "q": "Хьюигийн найз охин хэн бэ?",
+       "a": "Робин",
+       "img": ""
+      },
+      {
+       "q": "Хьюи, Робин хоёр юуны талаар ярилцаж байсан бэ?",
+       "a": "Хамтдаа амьдрах тухай",
+       "img": ""
+      },
+      {
+       "q": "Vought хэдэн долларын нөхөн төлбөр санал болгодог вэ?",
+       "a": "45,000$",
+       "img": ""
+      },
+      {
+       "q": "Энэ цувралд баатруудыг гол төлөв юу мэт харуулдаг вэ?",
+       "a": "Бизнесийн брэнд",
+       "img": ""
+      },
+      {
+       "q": "Хьюи дээр ирсэн нууцлаг эр хэн бэ?",
+       "a": "Билли",
+       "img": ""
+      }
+     ]
+    },
+    {
+     "name": "Christmas movie",
+     "clues": [
+      {
+       "q": "Home Alone киноны гол дүр хэн бэ?",
+       "a": "Кевин Маккалистер",
+       "img": ""
+      },
+      {
+       "q": "Home Alone 2 кинонд Kevin ямар хотод ганцаараа үлддэг вэ?",
+       "a": "Нью-Йорк",
+       "img": ""
+      },
+      {
+       "q": "Frozen 2 кинонд Elsa ямар дуу дуулдаг вэ? (Дууны нэр)",
+       "a": "Into the Unknown",
+       "img": ""
+      },
+      {
+       "q": "The Grinch киноны гол дүр зул сарын баярыг хулгайлахдаа юу авч явдаг вэ?",
+       "a": "Бэлэг, гацуур мод, баярын чимэглэл",
+       "img": ""
+      },
+      {
+       "q": "Elf киноны гол дүрийн нэр хэн бэ?",
+       "a": "Buddy",
+       "img": ""
+      }
+     ]
+    },
+    {
+     "name": "GO+",
+     "clues": [
+      {
+       "q": "GO+ Basic Plus багцын үнэ хэд вэ?",
+       "a": "15,900₮",
+       "img": ""
+      },
+      {
+       "q": "GO+ дээр сүүлд ямар цувралууд нэмэгдсэн бэ?",
+       "a": "The Boys, Better Call Saul, The Terror",
+       "img": ""
+      },
+      {
+       "q": "GO+ дээр Home Alone кино байгаа юу?",
+       "a": "Тийм",
+       "img": ""
+      },
+      {
+       "q": "Better Call Saul нь ямар алдартай цувралын өмнөх үйл явдлыг өгүүлдэг вэ?",
+       "a": "Breaking Bad",
+       "img": ""
+      },
+      {
+       "q": "SkyGO үйлчилгээг хэзээнээс GO+ болгон шинэчилсэн бэ?",
+       "a": "2023 онд",
+       "img": ""
+      }
+     ]
+    },
+    {
+     "name": "Энэ ямар киноны дүр вэ?",
+     "clues": [
+      {
+       "q": "Энэ ямар киноны дүр вэ?",
+       "a": "Forrest Gump",
+       "img": "/movie-night/img/char-1.jpg"
+      },
+      {
+       "q": "Энэ ямар киноны дүр вэ?",
+       "a": "Who Am I",
+       "img": "/movie-night/img/char-2.jpg"
+      },
+      {
+       "q": "Энэ ямар киноны дүр вэ?",
+       "a": "John Wick",
+       "img": "/movie-night/img/char-3.jpg"
+      },
+      {
+       "q": "Энэ ямар цувралын дүр вэ?",
+       "a": "Euphoria — Rue",
+       "img": "/movie-night/img/char-4.jpg"
+      },
+      {
+       "q": "Энэ ямар цувралын дүр вэ?",
+       "a": "Reply 1988 — Deok Sun",
+       "img": "/movie-night/img/char-5.jpg"
+      }
+     ]
+    },
+    {
+     "name": "Энэ ямар кино вэ?",
+     "clues": [
+      {
+       "q": "Энэ ямар кино вэ?",
+       "a": "Insidious",
+       "img": "/movie-night/img/movie-1.jpg"
+      },
+      {
+       "q": "Энэ ямар кино вэ?",
+       "a": "Heart of the Beast",
+       "img": "/movie-night/img/movie-2.jpg"
+      },
+      {
+       "q": "Энэ ямар кино вэ?",
+       "a": "Хүжийн гал",
+       "img": "/movie-night/img/movie-3.jpg"
+      },
+      {
+       "q": "Энэ ямар кино вэ?",
+       "a": "Big Daddy",
+       "img": "/movie-night/img/movie-4.jpg"
+      },
+      {
+       "q": "Энэ ямар кино вэ?",
+       "a": "Oppenheimer",
+       "img": "/movie-night/img/movie-5.jpg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "2-р үе",
+   "values": [
+    400,
+    800,
+    1200,
+    1600,
+    2000
+   ],
+   "cats": [
+    {
+     "name": "Emoji таавар",
+     "clues": [
+      {
+       "q": "🧙‍♂️⚡🏙️",
+       "a": "Хараал хүрсэн хот",
+       "img": ""
+      },
+      {
+       "q": "👨🤫🔑",
+       "a": "Аавын нууц",
+       "img": ""
+      },
+      {
+       "q": "👮‍♂️🥋🤝👮🗣️",
+       "a": "Rush Hour",
+       "img": ""
+      },
+      {
+       "q": "🏜️🐛👁️🔵⚔️",
+       "a": "Dune: Part Two",
+       "img": ""
+      },
+      {
+       "q": "😈👠👜",
+       "a": "The Devil Wears Prada",
+       "img": ""
+      }
+     ]
+    },
+    {
+     "name": "Киноны эшлэл",
+     "clues": [
+      {
+       "q": "«Гадаа хүйтэн байна. Ахдаа ганц хийчих.»",
+       "a": "37-р точка",
+       "img": ""
+      },
+      {
+       "q": "“I’ll be back.”",
+       "a": "The Terminator",
+       "img": ""
+      },
+      {
+       "q": "“Do you understand the words that are coming out of my mouth?”",
+       "a": "Rush Hour",
+       "img": ""
+      },
+      {
+       "q": "«Хайраа? Хаайййраааа?»",
+       "a": "Гоёлын даашинз",
+       "img": ""
+      },
+      {
+       "q": "“My precious.”",
+       "a": "The Lord of the Rings",
+       "img": ""
+      }
+     ]
+    },
+    {
+     "name": "Үнэн эсвэл худал",
+     "clues": [
+      {
+       "q": "Mean Girls киноны гол дүр Cady Африкт өссөн.",
+       "a": "Үнэн",
+       "img": ""
+      },
+      {
+       "q": "Titanic киноны найруулагч James Cameron мөн Avatar киног найруулсан.",
+       "a": "Үнэн",
+       "img": ""
+      },
+      {
+       "q": "Avatar киноны үйл явдал Candora хэмээх гариг дээр өрнөдөг.",
+       "a": "Худал (Pandora)",
+       "img": ""
+      },
+      {
+       "q": "The Matrix кинонд Neo цэнхэр эмийг сонгодог.",
+       "a": "Худал (улаан эм)",
+       "img": ""
+      },
+      {
+       "q": "The Lion King киноны Simba-гийн аавыг Mufasa гэдэг.",
+       "a": "Үнэн",
+       "img": ""
+      }
+     ]
+    },
+    {
+     "name": "Team work",
+     "clues": [
+      {
+       "q": "VATAAR",
+       "a": "AVATAR",
+       "img": ""
+      },
+      {
+       "q": "TNIATCI",
+       "a": "TITANIC",
+       "img": ""
+      },
+      {
+       "q": "AARITOTUELL",
+       "a": "RATATOUILLE",
+       "img": ""
+      },
+      {
+       "q": "AEDPLODO",
+       "a": "DEADPOOL",
+       "img": ""
+      },
+      {
+       "q": "CEBKALNPAHTR",
+       "a": "BLACK PANTHER",
+       "img": ""
+      }
+     ]
+    },
+    {
+     "name": "Монгол кино",
+     "clues": [
+      {
+       "q": "Энэ ямар Монгол кино вэ?",
+       "a": "Тунгалаг Тамир",
+       "img": "/movie-night/img/mn-1.jpg"
+      },
+      {
+       "q": "Энэ ямар Монгол кино вэ?",
+       "a": "Гэрлэж амжаагүй явна",
+       "img": "/movie-night/img/mn-2.jpg"
+      },
+      {
+       "q": "Энэ ямар Монгол кино вэ?",
+       "a": "Ирж яваа цаг",
+       "img": "/movie-night/img/mn-3.jpg"
+      },
+      {
+       "q": "Энэ ямар Монгол кино вэ?",
+       "a": "Шинэ үсгийн багш",
+       "img": "/movie-night/img/mn-4.jpg"
+      },
+      {
+       "q": "Энэ ямар Монгол кино вэ?",
+       "a": "Мандухай сэцэн хатан",
+       "img": "/movie-night/img/mn-5.jpg"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "final": {
+  "category": "",
+  "questions": []
+ }
+};
+function freshFinal(){return {played:[],open:null,answer:false,results:{}};}
+function freshGame(){return {round:0, used:{}, teams:[1,2,3,4,5].map(function(n){return {name:'Баг '+n, score:0};}), wagers:{}, fin:freshFinal()};}
+function load(key){try{var v=localStorage.getItem(key);return v?JSON.parse(v):null;}catch(e){return null;}}
+var cfg=CONFIG;
+var hasFinal=cfg.final.questions.some(function(x){return (x.q||'').trim();});
+var game=(function(){var g=load(GAME_KEY);if(!g||!Array.isArray(g.teams))return freshGame();var f=freshGame();return {round:(hasFinal?[0,1,2]:[0,1]).indexOf(g.round)>=0?g.round:0, used:g.used||{}, teams:f.teams.map(function(t,i){return g.teams[i]?{name:String(g.teams[i].name||t.name),score:Number(g.teams[i].score)||0}:t;}), wagers:g.wagers||{}, fin:g.fin&&Array.isArray(g.fin.played)?g.fin:freshFinal()};})();
+var ui={screen:cfg.intro?'intro':'play', intro:'idle', open:null, answer:false, awarded:{}, timeLeft:null, modal:null};
+var iv=null;
+
+function saveGame(){try{localStorage.setItem(GAME_KEY,JSON.stringify(game));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+var root=document.getElementById('root');
+
+var parts=Array.from({length:160},function(_,k){var a=Math.random()*Math.PI*2,d=180+Math.random()*900,strip=k%3===1;
+  return {x:Math.cos(a)*d,y:Math.sin(a)*d*.75,r:Math.random()*1080-540,w:strip?5+Math.random()*4:7+Math.random()*10,h:strip?16+Math.random()*12:0,c:['var(--accent)','#ffffff','var(--accent)','rgba(255,255,255,.7)'][k%4],round:k%3===0,dl:(2.45+Math.random()*.25).toFixed(2),du:(1.2+Math.random()*.9).toFixed(2)};});
+
+/* ---------- timer ---------- */
+function startTimer(min){
+  clearInterval(iv);
+  var base=cfg.timer, secs=base&&min?Math.max(base,min):base;
+  if(!secs){ui.timeLeft=null;return;}
+  ui.timeLeft=secs;
+  iv=setInterval(function(){
+    if(ui.timeLeft<=1){clearInterval(iv);ui.timeLeft=0;}else ui.timeLeft--;
+    var el=document.getElementById('timer');
+    if(el){el.textContent=ui.timeLeft;el.classList.toggle('low',ui.timeLeft<=5);}
+  },1000);
+}
+function stopTimer(){clearInterval(iv);ui.timeLeft=null;}
+
+/* ---------- render: intro ---------- */
+function introHTML(){
+  var p=ui.intro, play=p==='playing'||p==='leaving';
+  var cls='intro'+(p==='playing'?' playing':'')+(p==='leaving'?' leaving':'');
+  var ps=parts.map(function(q){return '<div class="part" style="width:'+q.w+'px;height:'+(q.h||q.w)+'px;background:'+q.c+';border-radius:'+(q.round?'50%':'2px')+';--x:'+q.x+'px;--y:'+q.y+'px;--r:'+q.r+'deg;'+(play?'animation:burst '+q.du+'s '+q.dl+'s cubic-bezier(.1,.7,.3,1) both;':'')+'"></div>';}).join('');
+  return '<div class="'+cls+'">'+
+    '<div class="spot"></div>'+
+    '<div class="inner">'+
+      (cfg.logo?'<img class="ilogo" src="'+esc(cfg.logo)+'" alt="">':'')+
+      (cfg.subtitle?'<div class="sub">'+esc(cfg.subtitle)+'</div>':'')+
+      '<div class="jw"><div class="ringc"></div>'+ps+'<div class="big">'+esc(cfg.title||'JEOPARDY').toUpperCase()+'</div></div>'+
+      (play?'<button class="gobtn" data-a="introEnd">Тоглоомыг эхлүүлэх</button>':'')+
+    '</div>'+
+    '<div class="curtain l"></div><div class="curtain r"></div>'+
+    (!play?'<div class="startwrap"><button class="startbtn" data-a="introStart">Эхлэх</button></div>':'')+
+  '</div>';
+}
+
+/* ---------- render: game ---------- */
+function teamsActive(){return game.teams.slice(0,cfg.teamCount);}
+function topScore(){return Math.max.apply(null,teamsActive().map(function(t){return t.score;}));}
+function gameHTML(){
+  var isFinal=game.round===2, R=cfg.rounds[game.round]||cfg.rounds[0];
+  var h='<div class="app">';
+  h+='<header class="top"><div class="brand">'+(cfg.logo?'<img src="'+esc(cfg.logo)+'" alt="">':'')+'<div class="word">'+esc(cfg.title||'Jeopardy')+'</div></div>';
+  h+='<nav class="tabs" aria-label="Үе шат">'+(hasFinal?['1-р үе','2-р үе','Финал']:['1-р үе','2-р үе']).map(function(l,i){return '<button class="'+(game.round===i?'on':'')+'" data-a="round" data-i="'+i+'">'+l+'</button>';}).join('')+'</nav>';
+  h+='<div class="topbtns"><button class="ghost" data-a="askReset">Шинэ тоглоом</button></div></header>';
+  if(!isFinal){
+    h+='<main class="board">';
+    R.cats.forEach(function(cat,c){
+      h+='<div class="col"><div class="cat">'+esc(cat.name)+'</div>';
+      R.values.forEach(function(v,i){
+        var used=!!game.used[game.round+'-'+c+'-'+i];
+        h+='<div class="cell">'+(used?'<div class="used" aria-label="Тоглосон"></div>':'<button class="tile" data-a="open" data-c="'+c+'" data-i="'+i+'">'+v+'</button>')+'</div>';
+      });
+      h+='</div>';
+    });
+    h+='</main>';
+  } else h+=finalHTML();
+  var top=topScore();
+  h+='<footer class="teams">'+teamsActive().map(function(t,i){
+    return '<div class="team'+(t.score>0&&t.score===top?' lead':'')+'"><input value="'+esc(t.name)+'" data-team="'+i+'" aria-label="Багийн нэр"><div class="score'+(t.score<0?' neg':'')+'">'+t.score+'</div><div class="pm"><button data-a="plus" data-i="'+i+'" aria-label="100 нэмэх">+</button><button data-a="minus" data-i="'+i+'" aria-label="100 хасах">−</button></div></div>';
+  }).join('')+'</footer>';
+  if(ui.open&&!isFinal) h+=clueHTML(R);
+  if(ui.modal==='reset') h+='<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true"><h2>Шинэ тоглоом эхлүүлэх үү?</h2><p>Оноо болон самбар шинэчлэгдэнэ. Асуултууд өөрчлөгдөхгүй.</p><div class="row"><button class="btn sec" data-a="closeModal">Болих</button><button class="btn" data-a="doReset">Тийм, эхлүүлэх</button></div></div></div>';
+  return h+'</div>';
+}
+function pts(r,v){return r===1?v:r===-1?(cfg.penalty?-Math.round(v/2):0):0;}
+function clueHTML(R){
+  var cat=R.cats[ui.open.c], val=R.values[ui.open.i], clue=cat.clues[ui.open.i], half=Math.round(val/2);
+  var len=(clue.q||'').length, fs=len>150?'clamp(22px,2.5vw,42px)':len>80?'clamp(26px,3.1vw,52px)':'clamp(28px,3.8vw,64px)';
+  var h='<div class="clue" role="dialog" aria-modal="true"><div class="clue-head"><div class="lbl">'+esc(cat.name)+'<span class="pill">'+val+'</span></div>'+(ui.timeLeft!==null?'<div class="timer'+(ui.timeLeft<=5?' low':'')+'" id="timer">'+ui.timeLeft+'</div>':'')+'</div>';
+  h+='<div class="clue-body"><div class="q" style="font-size:'+fs+'">'+esc(clue.q)+'</div>';
+  if(clue.img) h+='<div class="qimg"><img src="'+esc(clue.img)+'" alt=""></div>';
+  if(ui.answer) h+='<div class="ans">'+esc(clue.a)+'</div>';
+  h+='</div><div class="clue-foot">';
+  if(!ui.answer) h+='<button class="white-btn" data-a="showAnswer">Хариулт харах</button>';
+  h+='<div class="awards">'+teamsActive().map(function(t,i){var r=ui.awarded[i]||0;
+    return '<div class="award"><span>'+esc(t.name)+'</span><button class="rw r'+(r===1?' on':'')+'" data-a="award" data-i="'+i+'" data-d="1">+'+val+'</button>'+(cfg.penalty?'<button class="rw w'+(r===-1?' on':'')+'" data-a="award" data-i="'+i+'" data-d="-1">−'+half+'</button>':'')+'</div>';}).join('')+'</div>';
+  h+='<button class="outline-btn" data-a="closeClue">Самбар руу буцах</button></div></div>';
+  return h;
+}
+function finalHTML(){
+  var F=game.fin, teams=teamsActive(), top=topScore();
+  var leaders=teams.filter(function(t){return t.score===top;}), tied=leaders.length>1;
+  var qs=cfg.final.questions.filter(function(q){return (q.q||'').trim();});
+  var played=F.played.length, allPlayed=played>=qs.length;
+  var h='<main class="final"><div class="kicker">Финал</div>';
+  if(F.open===null){
+    var note=played===0?'Баг бүр одоогийн оноогоо хүртэлх бооцоо тавиад, нэг асуултыг сонгоно. Буруу хариулбал бооцоо бүтнээрээ хасагдана.':tied?(allPlayed?'Оноо тэнцсэн хэвээр байна.':'Оноо тэнцлээ. Бооцоогоо дахин тавиад, үлдсэн асуултаар ялагчийг тодруулна.'):'Ялагч: '+leaders[0].name;
+    h+='<div class="fcat">'+esc(cfg.final.category)+'</div><div class="note">'+esc(note)+'</div>';
+    if(!allPlayed&&(played===0||tied)){
+      h+='<div class="wagers">'+teams.map(function(t,i){var max=Math.max(0,t.score);return '<label class="wager"><span>'+esc(t.name)+' · дээд '+max+'</span><input type="number" min="0" max="'+max+'" value="'+(game.wagers[i]||0)+'" data-wager="'+i+'"></label>';}).join('')+'</div>';
+    }
+    h+='<div class="fcards">'+qs.map(function(q,k){var done=F.played.indexOf(k)>=0, locked=!done&&played>0&&!tied;
+      return '<div class="fcard">'+(!done&&!locked?'<button data-a="finOpen" data-i="'+k+'">Асуулт '+(k+1)+'</button>':'<div class="off"><b>Асуулт '+(k+1)+'</b><span>'+(done?'Тоглосон':'Оноо тэнцвэл нээгдэнэ')+'</span></div>')+'</div>';}).join('')+'</div>';
+  } else {
+    var fq=qs[F.open]||{q:'',a:''};
+    h+='<div class="fq">'+esc(fq.q)+'</div>';
+    if(ui.timeLeft!==null) h+='<div class="timer'+(ui.timeLeft<=5?' low':'')+'" id="timer" style="font-size:40px">'+ui.timeLeft+'</div>';
+    if(!F.answer) h+='<button class="white-btn" data-a="finAnswer">Хариулт харах</button>';
+    else{
+      h+='<div class="ans">'+esc(fq.a)+'</div><div class="fres">'+teams.map(function(t,i){var w=game.wagers[i]||0, r=(F.results[F.open]||{})[i]||0;
+        return '<div class="fteam"><span>'+esc(t.name)+' · бооцоо '+w+'</span><div><button class="rw r'+(r===1?' on':'')+'" data-a="finRes" data-i="'+i+'" data-d="1">Зөв</button><button class="rw w'+(r===-1?' on':'')+'" data-a="finRes" data-i="'+i+'" data-d="-1">Буруу</button></div></div>';}).join('')+'</div>';
+    }
+    h+='<button class="outline-btn" data-a="finClose">Финал руу буцах</button>';
+  }
+  return h+'</main>';
+}
+
+/* ---------- main render ---------- */
+function shade(hex,f){var n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;
+  r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);return 'rgb('+r+','+g+','+b+')';}
+function isLight(hex){var n=parseInt(hex.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255>0.62;}
+function applyTheme(){
+  var bg=cfg.bg||DEFAULT_BG, light=isLight(bg), ac=cfg.accent||DEFAULT_ACCENT;
+  var st=document.documentElement.style;
+  st.setProperty('--accent',ac);st.setProperty('--on-accent',isLight(ac)?'#1f2328':'#ffffff');
+  st.setProperty('--bg',bg);st.setProperty('--bg-dark',shade(bg,light?.88:.8));st.setProperty('--bg-used',shade(bg,light?.92:.86));
+  st.setProperty('--on-bg',light?'#1f2328':'#ffffff');st.setProperty('--on-bg-soft',light?'rgba(31,35,40,.45)':'rgba(255,255,255,.5)');
+}
+function render(){
+  applyTheme();
+  root.innerHTML=gameHTML()+(ui.screen==='intro'&&cfg.intro?introHTML():'');
+}
+
+/* ---------- actions ---------- */
+function act(a,el){
+  var i=el.dataset.i!=null?+el.dataset.i:null;
+  switch(a){
+    case 'introStart': ui.intro='playing';render();break;
+    case 'introEnd': ui.intro='leaving';render();setTimeout(function(){ui.screen='play';ui.intro='idle';render();},500);break;
+    case 'round': stopTimer();game.round=i;ui.open=null;saveGame();render();break;
+    case 'open': ui.open={c:+el.dataset.c,i:i};ui.answer=false;ui.awarded={};startTimer();render();break;
+    case 'showAnswer': clearInterval(iv);ui.answer=true;render();break;
+    case 'award':{var R=cfg.rounds[game.round],val=R.values[ui.open.i],d=+el.dataset.d,prev=ui.awarded[i]||0,next=prev===d?0:d;
+      game.teams[i].score+=pts(next,val)-pts(prev,val);ui.awarded[i]=next;saveGame();render();break;}
+    case 'closeClue': clearInterval(iv);if(ui.answer)game.used[game.round+'-'+ui.open.c+'-'+ui.open.i]=true;ui.open=null;ui.timeLeft=null;saveGame();render();break;
+    case 'plus': game.teams[i].score+=100;saveGame();render();break;
+    case 'minus': game.teams[i].score-=100;saveGame();render();break;
+    case 'askReset': ui.modal='reset';render();break;
+    case 'closeModal': ui.modal=null;render();break;
+    case 'doReset': stopTimer();var names=game.teams.map(function(t){return t.name;});game=freshGame();game.teams.forEach(function(t,k){t.name=names[k];});ui.modal=null;ui.open=null;saveGame();ui.screen=cfg.intro?'intro':'play';ui.intro='idle';render();break;
+    case 'finOpen': game.fin.open=i;game.fin.answer=false;startTimer(90);saveGame();render();break;
+    case 'finAnswer': stopTimer();game.fin.answer=true;saveGame();render();break;
+    case 'finRes':{var F=game.fin,d2=+el.dataset.d,res=F.results[F.open]||{},r0=res[i]||0,nx=r0===d2?0:d2,w=game.wagers[i]||0;
+      game.teams[i].score+=(nx-r0)*w;res[i]=nx;F.results[F.open]=res;saveGame();render();break;}
+    case 'finClose':{stopTimer();var F2=game.fin;if(F2.answer){if(F2.played.indexOf(F2.open)<0)F2.played.push(F2.open);game.wagers={};}F2.open=null;F2.answer=false;saveGame();render();break;}
+  }
+}
+
+root.addEventListener('click',function(e){var el=e.target.closest('[data-a]');if(!el||!root.contains(el))return;act(el.dataset.a,el);});
+root.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.dataset.team!=null){game.teams[+el.dataset.team].name=el.value;saveGame();}
+  else if(el.dataset.wager!=null){var idx=+el.dataset.wager,max=Math.max(0,game.teams[idx].score);var w=Math.min(max,Math.max(0,parseInt(el.value||'0',10)||0));game.wagers[idx]=w;saveGame();}
+});
+root.addEventListener('change',function(e){var el=e.target;
+  if(el.dataset.wager!=null){el.value=game.wagers[+el.dataset.wager]||0;}
+  if(el.dataset.team!=null)render();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(ui.modal){ui.modal=null;render();}else if(ui.open&&ui.screen==='play'){act('closeClue',document.body);}}
+});
+
+render();
+})();
+</script>
+</body>
+</html>
