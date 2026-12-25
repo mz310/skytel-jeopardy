@@ -164,7 +164,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <script>
 (function(){
 'use strict';
-var GAME_KEY='jeopardy-movie-night-game-v1';
+var GAME_KEY='jeopardy-movie-night-game-v2';
 var DEFAULT_BG='#0147C3', DEFAULT_ACCENT='#FF6833';
 var CONFIG={
  "title": "Movie night quiz",
@@ -192,22 +192,22 @@ var CONFIG={
      "clues": [
       {
        "q": "Хьюигийн найз охин хэн бэ?",
-       "a": "Робин",
+       "a": "Robin",
        "img": ""
       },
       {
-       "q": "Хьюи, Робин хоёр юуны талаар ярилцаж байсан бэ?",
+       "q": "Осол болохоос өмнө Хьюи, Робин хоёр юуны талаар ярилцаж байсан бэ?",
        "a": "Хамтдаа амьдрах тухай",
        "img": ""
       },
       {
-       "q": "Vought хэдэн долларын нөхөн төлбөр санал болгодог вэ?",
+       "q": "Vought-с Хьюид хэдэн долларын нөхөн төлбөр санал болгодог вэ?",
        "a": "45,000$",
        "img": ""
       },
       {
-       "q": "Энэ цувралд баатруудыг гол төлөв юу мэт харуулдаг вэ?",
-       "a": "Бизнесийн брэнд",
+       "q": "Starlight Seven-д нэгдэхээс өмнө түүний жинхэнэ нэр хэн байсан бэ?",
+       "a": "Annie January",
        "img": ""
       },
       {
@@ -231,12 +231,12 @@ var CONFIG={
        "img": ""
       },
       {
-       "q": "Frozen 2 кинонд Elsa ямар дуу дуулдаг вэ? (Дууны нэр)",
-       "a": "Into the Unknown",
+       "q": "The Holiday киноны 2 эмэгтэй гол дүрд хэн тоглосон бэ? (Жүжигчний нэр)",
+       "a": "Kate Winslet, Cameron Diaz",
        "img": ""
       },
       {
-       "q": "The Grinch киноны гол дүр зул сарын баярыг хулгайлахдаа юу авч явдаг вэ?",
+       "q": "Grinch дүр зул сарын баярыг хулгайлахдаа юу авч явдаг вэ?",
        "a": "Бэлэг, гацуур мод, баярын чимэглэл",
        "img": ""
       },
@@ -257,21 +257,21 @@ var CONFIG={
       },
       {
        "q": "GO+ дээр сүүлд ямар цувралууд нэмэгдсэн бэ?",
-       "a": "The Boys, Better Call Saul, The Terror",
+       "a": "Better Call Saul, Honour",
        "img": ""
       },
       {
-       "q": "GO+ дээр Home Alone кино байгаа юу?",
-       "a": "Тийм",
+       "q": "GO+ Instagram хуудас хэдэн дагагчтай вэ?",
+       "a": "42.2K",
        "img": ""
       },
       {
-       "q": "Better Call Saul нь ямар алдартай цувралын өмнөх үйл явдлыг өгүүлдэг вэ?",
+       "q": "Better Call Saul нь ямар алдартай цувралтай холбоотой вэ?",
        "a": "Breaking Bad",
        "img": ""
       },
       {
-       "q": "SkyGO үйлчилгээг хэзээнээс GO+ болгон шинэчилсэн бэ?",
+       "q": "SkyGO нэрийг хэзээ GO+ болгон шинэчилсэн бэ?",
        "a": "2023 онд",
        "img": ""
       }
@@ -312,12 +312,12 @@ var CONFIG={
      "clues": [
       {
        "q": "Энэ ямар кино вэ?",
-       "a": "Insidious",
+       "a": "Heart of the Beast",
        "img": "/movie-night/img/movie-1.jpg"
       },
       {
        "q": "Энэ ямар кино вэ?",
-       "a": "Heart of the Beast",
+       "a": "Love Actually",
        "img": "/movie-night/img/movie-2.jpg"
       },
       {
@@ -327,12 +327,12 @@ var CONFIG={
       },
       {
        "q": "Энэ ямар кино вэ?",
-       "a": "Big Daddy",
+       "a": "The Dark Knight",
        "img": "/movie-night/img/movie-4.jpg"
       },
       {
        "q": "Энэ ямар кино вэ?",
-       "a": "Oppenheimer",
+       "a": "Anastasia",
        "img": "/movie-night/img/movie-5.jpg"
       }
      ]
@@ -353,8 +353,13 @@ var CONFIG={
      "name": "Emoji таавар",
      "clues": [
       {
-       "q": "🧙‍♂️⚡🏙️",
-       "a": "Хараал хүрсэн хот",
+       "q": "😈👠👜",
+       "a": "The Devil Wears Prada",
+       "img": ""
+      },
+      {
+       "q": "🤓👖🍌",
+       "a": "Minions",
        "img": ""
       },
       {
@@ -363,18 +368,13 @@ var CONFIG={
        "img": ""
       },
       {
-       "q": "👮‍♂️🥋🤝👮🗣️",
-       "a": "Rush Hour",
+       "q": "💻😎💊",
+       "a": "The Matrix",
        "img": ""
       },
       {
-       "q": "🏜️🐛👁️🔵⚔️",
-       "a": "Dune: Part Two",
-       "img": ""
-      },
-      {
-       "q": "😈👠👜",
-       "a": "The Devil Wears Prada",
+       "q": "👨‍🔬🙍🚘",
+       "a": "Back to the Future",
        "img": ""
       }
      ]
@@ -383,8 +383,8 @@ var CONFIG={
      "name": "Киноны эшлэл",
      "clues": [
       {
-       "q": "«Гадаа хүйтэн байна. Ахдаа ганц хийчих.»",
-       "a": "37-р точка",
+       "q": "«Хаалгаа хаа *ичий минь»",
+       "a": "No Rules",
        "img": ""
       },
       {
@@ -423,7 +423,7 @@ var CONFIG={
        "img": ""
       },
       {
-       "q": "Avatar киноны үйл явдал Candora хэмээх гариг дээр өрнөдөг.",
+       "q": "Avatar киноны үйл явдал Arrakis хэмээх гариг дээр өрнөдөг.",
        "a": "Худал (Pandora)",
        "img": ""
       },
